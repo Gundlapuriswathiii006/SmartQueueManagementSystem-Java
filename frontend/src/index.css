@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0f;
+    color: #f0eee8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+}
+
+@layer components {
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .card {
+    background: #111118;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: 32px;
+  }
+  .btn-primary {
+    @apply bg-accent text-base font-syne font-bold px-6 py-3 rounded-xl
+           hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20
+           transition-all duration-200 cursor-pointer border-none;
+  }
+  .btn-secondary {
+    @apply bg-transparent text-white font-dm px-5 py-2.5 rounded-xl
+           border border-white/10 hover:border-accent2 hover:text-accent2
+           transition-all duration-200 cursor-pointer;
+  }
+  .btn-danger {
+    @apply bg-transparent text-danger font-dm px-5 py-2.5 rounded-xl
+           border border-danger/30 hover:bg-danger/10
+           transition-all duration-200 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3
+           text-white font-dm text-sm outline-none
+           focus:border-accent focus:bg-accent/5 transition-all duration-200;
+  }
+  .status-badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+  .status-WAITING  { @apply bg-yellow-500/15 text-yellow-400; }
+  .status-CALLED   { @apply bg-cyan-400/15 text-cyan-400; }
+  .status-SERVING  { @apply bg-green-400/15 text-green-400; }
+  .status-COMPLETED{ @apply bg-white/10 text-gray-400; }
+  .status-CANCELLED{ @apply bg-red-500/10 text-red-400; }
+  .status-NO_SHOW  { @apply bg-red-500/10 text-red-400; }
+  .priority-URGENT { @apply bg-red-500/20 text-red-400; }
+  .priority-HIGH   { @apply bg-yellow-500/20 text-yellow-400; }
+}
